@@ -36,7 +36,7 @@ Workbench 模式的能力来自阿里云官方通道：交互式登录不在本�
 
 ```bash
 cd ai-terminal
-cp config.json config.json
+cp config.example.json config.json
 ```
 
 编辑 `config.json`，填入 DeepSeek API Key（[platform.deepseek.com](https://platform.deepseek.com)）：
@@ -56,6 +56,21 @@ cp config.json config.json
 ```bash
 export DEEPSEEK_API_KEY=sk-你的真实Key   # PowerShell: $env:DEEPSEEK_API_KEY="sk-..."
 ```
+
+### Windows 可执行文件下载
+
+在 [Releases](https://github.com/GH-liliangv/AI-Terminal/releases) 下载最新的
+`AI-Terminal-Windows-x64.zip`，解压后：
+
+1. 将 `config.example.json` 重命名为 `config.json`
+2. 编辑 `config.json`，填写 DeepSeek API Key
+3. 双击 `AI-Terminal.exe`，或在终端运行：
+
+```powershell
+.\AI-Terminal.exe "查看当前磁盘使用情况"
+```
+
+可执行文件会优先读取与它位于同一目录的 `config.json`。
 
 ### 2. 运行
 

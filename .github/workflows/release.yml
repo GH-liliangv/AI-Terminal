@@ -1,0 +1,61 @@
+name: Build and release Windows executable
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pyinstaller
+
+      - name: Build executable
+        run: python -m PyInstaller --clean --noconfirm --onefile --name AI-Terminal main.py
+
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD "dist\AI-Terminal.exe"
+          & $exe version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Create release package
+        shell: pwsh
+        run: |
+          Copy-Item config.example.json dist\config.example.json
+          Copy-Item README.md dist\README.txt
+          Compress-Archive -Path dist\AI-Terminal.exe,dist\config.example.json,dist\README.txt `
+            -DestinationPath dist\AI-Terminal-Windows-x64.zip -Force
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Terminal-Windows-x64
+          path: dist/AI-Terminal-Windows-x64.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" `
+            "dist\AI-Terminal-Windows-x64.zip" `
+            --title "AI-Terminal ${{ github.ref_name }}" `
+            --generate-notes
