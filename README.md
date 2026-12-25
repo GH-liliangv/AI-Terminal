@@ -62,20 +62,104 @@ export DEEPSEEK_API_KEY=sk-你的真实Key   # PowerShell: $env:DEEPSEEK_API_KEY
 ### Windows 可执行文件下载
 
 在 [Releases](https://github.com/GH-liliangv/AI-Terminal/releases) 下载最新的
-`AI-Terminal-Windows-x64.zip`，解压后：
+`AI-Terminal-Windows-x64.zip`，解压到一个固定目录，例如：
 
-1. 双击 `Start-AI-Terminal.bat`（推荐）
-2. 首次启动会询问“是否启用自然语言处理？”
-3. 选择否：直接进入交互终端，可执行本机和远程 Shell 命令
-4. 选择是：依次输入 API 地址和 API Key；无需安装 Python 或 PyCharm
-
-启动后也可以直接运行：
-
-```powershell
-.\AI-Terminal.exe "查看当前磁盘使用情况"
+```text
+D:\Tools\AI-Terminal\
+├── AI-Terminal.exe
+├── Start-AI-Terminal.bat
+├── config.example.json
+├── START-HERE.txt
+└── README.txt
 ```
 
-可执行文件会优先读取与它位于同一目录的 `config.json`。
+不要把压缩包放在只读目录或没有写入权限的目录中。程序会在解压目录中保存
+`config.json`。
+
+#### 第一次启动（推荐）
+
+1. 双击解压后的 `Start-AI-Terminal.bat`。
+2. 稍等片刻，终端会显示：
+   `是否启用自然语言处理（需要 API 地址和 API Key）? [y/N]:`
+3. 根据需要选择：
+   - 输入 `n` 或直接回车：不配置自然语言，只使用 Shell 命令和直连功能。
+   - 输入 `y` 或 `yes`：继续配置自然语言处理。
+4. 如果选择 `y`：
+   - `API 地址`：直接回车使用 DeepSeek 默认地址
+     `https://api.deepseek.com`，或输入兼容的 OpenAI API 地址。
+   - `API Key`：粘贴到命令行后回车；输入内容不会回显。
+5. 配置完成后，终端会进入 `li-liang-ai (local)>` 提示符。
+
+配置会保存到与可执行文件同目录的 `config.json`。已配置自然语言时，输入普通需求即可：
+
+```text
+li-liang-ai (local)> 查看当前磁盘使用情况
+```
+
+不配置自然语言时，也可以直接执行本机命令：
+
+```text
+li-liang-ai (local)> dir
+li-liang-ai (local)> echo hello
+```
+
+#### 不使用启动脚本
+
+也可以在 Windows PowerShell 中进入解压目录后运行：
+
+```powershell
+cd "D:\Tools\AI-Terminal"
+.\AI-Terminal.exe
+```
+
+首次运行时仍会询问是否启用自然语言处理。
+
+#### 命令行直接使用
+
+```powershell
+# 查看版本，不需要 API Key
+.\AI-Terminal.exe version
+
+# 在交互终端执行命令
+.\AI-Terminal.exe exec "dir"
+
+# 启用自然语言配置后执行需求
+.\AI-Terminal.exe "查看当前磁盘使用情况"
+
+# 显示帮助
+.\AI-Terminal.exe help
+```
+
+#### 修改或重新配置
+
+配置文件位于：
+
+```text
+<解压目录>\config.json
+```
+
+重新配置时可直接编辑该文件，或删除 `config.json` 后重新启动程序：
+
+```json
+{
+  "llm": {
+    "enabled": true,
+    "api_key": "sk-<YOUR_API_KEY>",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat"
+  }
+}
+```
+
+如果只想使用不带自然语言的直接命令，将 `enabled` 改为 `false` 并清空 `api_key`。
+
+#### 常见问题
+
+- 如果双击脚本后窗口立即关闭，请右键 `Start-AI-Terminal.bat`，选择“在终端中打开”，查看错误提示。
+- 如果提示“Windows 已保护你的电脑”，请选择“更多信息” → “仍要运行”。
+- 如果杀毒软件拦截，请确认压缩包来自本项目的 GitHub Releases，再选择允许。
+- 不需要安装 Python、PyCharm、Node.js 或其他开发工具。
+- 不要把含真实 API Key 的 `config.json` 上传到 GitHub、群聊或截图中。
 
 ### 2. 运行
 
