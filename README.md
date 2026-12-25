@@ -44,7 +44,7 @@ cp config.json config.json
 ```json
 {
   "llm": {
-    "api_key": "sk-fba4da24b0ae43f9bea057ff1dc037ed",
+    "api_key": "sk-<YOUR_API_KEY>",
     "base_url": "https://api.deepseek.com",
     "model": "deepseek-chat"
   }
