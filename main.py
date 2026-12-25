@@ -19,7 +19,7 @@ import json
 import os
 import shlex
 import sys
-import subprocess
+import getpass
 from pathlib import Path
 
 # 确保包可导入
@@ -223,6 +223,55 @@ def handle_subcommand(cmd: str, rest: list[str], args, config, agent, as_json: b
     return _emit_error(f"未知子命令: {cmd}", 2, as_json)
 
 
+def _first_run_setup(config: Config) -> bool:
+    """Interactively choose whether to enable AI text processing."""
+    print("\n" + "=" * 72)
+    print("AI-Terminal 首次启动")
+    print("=" * 72)
+
+    try:
+        answer = input("是否启用自然语言处理（需要 API 地址和 API Key）? [y/N]: ").strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        answer = "n"
+
+    config.data["llm"]["enabled"] = answer in ("y", "yes", "是")
+
+    if config.data["llm"]["enabled"]:
+        try:
+            base_url = input("API 地址 [https://api.deepseek.com]: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            base_url = ""
+        if base_url:
+            config.data["llm"]["base_url"] = base_url
+
+        try:
+            api_key = getpass.getpass("API Key（输入时不会显示）: ").strip()
+        except (EOFError, KeyboardInterrupt, getpass.GetPassWarning):
+            api_key = ""
+
+        if not api_key:
+            print("[提示] 未输入 API Key；自然语言处理未启用。")
+            config.data["llm"]["enabled"] = False
+            config.data["llm"]["api_key"] = ""
+        else:
+            config.data["llm"]["api_key"] = api_key
+            print("[完成] 自然语言处理已启用。")
+    else:
+        config.data["llm"]["api_key"] = ""
+        print("[完成] 已跳过配置；可以直接执行 Shell 命令。")
+
+    try:
+        config.path.parent.mkdir(parents=True, exist_ok=True)
+        config.path.write_text(json.dumps(config.data, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[完成] 配置已保存到：{config.path.resolve()}")
+    except OSError as e:
+        print(f"[警告] 配置保存失败：{e}")
+        print("可设置环境变量 DEEPSEEK_API_KEY 临时启用自然语言处理。")
+
+    print("=" * 72 + "\n")
+    return config.is_configured()
+
+
 def interactive(args, config, agent, as_json: bool) -> int:
     """交互模式：支持 Workbench 风格的斜杠命令。"""
     print(BANNER)
@@ -310,23 +359,14 @@ def main() -> int:
     as_json = args.json_mode or args.output == "json"
 
     config = Config(args.config)
-    direct_subcommands = {"help", "version", "exec", "list", "upload", "download", "session", "explain"}
-    needs_first_run_setup = not args.input or args.input[0].lower() not in direct_subcommands
-    created_config = config.ensure_user_config() if needs_first_run_setup else False
-    if created_config:
-        print("\n" + "=" * 72)
-        print("首次运行：已自动创建 config.json")
-        print("=" * 72)
-        print("请在打开的记事本中填写 llm.api_key，然后保存并关闭记事本。")
-        print(f"配置文件位置：{config.path.resolve()}")
-        if os.name == "nt":
-            try:
-                subprocess.Popen(["notepad.exe", str(config.path.resolve())])
-            except OSError:
-                pass
-        print("完成后重新启动 AI-Terminal.exe。")
-        print("=" * 72 + "\n")
-        return 0
+    needs_first_run_setup = (
+        not args.input
+        and not as_json
+        and not config.path.exists()
+        and args.input is not None
+    )
+    if needs_first_run_setup:
+        _first_run_setup(config)
 
     agent = Agent(config, mode=args.mode, auto_yes=args.yes, json_mode=as_json)
 

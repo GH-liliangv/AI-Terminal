@@ -65,11 +65,11 @@ export DEEPSEEK_API_KEY=sk-你的真实Key   # PowerShell: $env:DEEPSEEK_API_KEY
 `AI-Terminal-Windows-x64.zip`，解压后：
 
 1. 双击 `Start-AI-Terminal.bat`（推荐）
-2. 首次运行会自动创建 `config.json` 并打开记事本
-3. 在 `llm.api_key` 中填写 DeepSeek API Key
-4. 保存后重新运行 `Start-AI-Terminal.bat`
+2. 首次启动会询问“是否启用自然语言处理？”
+3. 选择否：直接进入交互终端，可执行本机和远程 Shell 命令
+4. 选择是：依次输入 API 地址和 API Key；无需安装 Python 或 PyCharm
 
-也可以直接运行：
+启动后也可以直接运行：
 
 ```powershell
 .\AI-Terminal.exe "查看当前磁盘使用情况"

@@ -7,6 +7,7 @@ from pathlib import Path
 
 DEFAULTS = {
     "llm": {
+        "enabled": False,
         "api_key": "",
         "base_url": "https://api.deepseek.com",
         "model": "deepseek-chat",
@@ -63,21 +64,6 @@ class Config:
             self.path = Path("config.json")
         self.data = self._load()
 
-    def ensure_user_config(self) -> bool:
-        """Create config.json beside a frozen executable and return whether it was created."""
-        if self.path.exists():
-            return False
-
-        if getattr(sys, "frozen", False):
-            template = self.path.with_name("config.example.json")
-            if not template.exists():
-                bundled = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
-                template = bundled / "config.example.json"
-            if template.exists():
-                self.path.write_text(template.read_text(encoding="utf-8"), encoding="utf-8")
-                self.data = self._load()
-                return True
-        return False
 
     def _load(self) -> dict:
         data = json.loads(json.dumps(DEFAULTS))  # 深拷贝默认值
@@ -117,7 +103,11 @@ class Config:
         return self.data["safety"]
 
     def is_configured(self) -> bool:
-        return bool(self.llm["api_key"]) and "替换" not in self.llm["api_key"]
+        return (
+            bool(self.llm.get("enabled", bool(self.llm["api_key"])))
+            and bool(self.llm["api_key"])
+            and "替换" not in self.llm["api_key"]
+        )
 
     def validate(self) -> list[str]:
         """返回配置问题列表，空列表表示正常。"""
