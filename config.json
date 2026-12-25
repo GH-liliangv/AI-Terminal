@@ -1,0 +1,50 @@
+{
+  "llm": {
+    "api_key": "sk-修改为自己的API_Key,默认使用deepseek,访问https://platform.deepseek.com/，创建API_Key,仅显示一次，要注意妥善保存",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "temperature": 0.1,
+    "timeout": 60
+  },
+  "ssh": {
+    "host": "8.8.8.8",
+    "port": 22,
+    "user": "root",
+    "password": "替换为你的服务器密码",
+    "key_path": "",
+    "connect_timeout": 15
+  },
+  "workbench": {
+    "binary": "workbench",
+    "instance_id": "",
+    "region": "",
+    "profile": ""
+  },
+  "agent": {
+    "max_steps": 8,
+    "require_confirm": true,
+    "command_timeout": 120,
+    "history_size": 12
+  },
+  "safety": {
+    "blocked_patterns": [
+      "rm -rf /",
+      "mkfs",
+      "dd if=",
+      ":(){:|:&};:",
+      "chmod -R 777 /",
+      "shutdown -h now"
+    ],
+    "require_confirm_patterns": [
+      "rm ",
+      "mv ",
+      "del ",
+      "format ",
+      "kill ",
+      "reboot",
+      "systemctl",
+      "docker rm",
+      "docker stop"
+    ]
+  }
+}

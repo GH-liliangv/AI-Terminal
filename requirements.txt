@@ -1,0 +1,4 @@
+# LI LIANG - AI Terminal 核心功能零第三方依赖，仅需 Python 3.10+。
+# 以下为可选增强：
+# SSH 密码认证（无密钥时）——如需自动输入密码，安装 sshpass 或 paramiko
+# paramiko>=3.4.0

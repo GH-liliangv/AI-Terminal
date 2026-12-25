@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AgentSessionsTreeProjectOrder"><![CDATA[{}]]></component>
+  <component name="AirWorkflowSchedules">{}</component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b8ffc866-54c8-41a5-9970-6ce7b6cc51b7" name="更改" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="SYNC" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {}
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/GH-liliangv/LILIANG-AI_Terminal.git",
+    "accountId": "8352c6f0-613c-4d0d-bea4-4bb182695582"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000000115" />
+      <entry key="MS500" value="1.0016332937751757" />
+      <entry key="S2" value="1.204989194986778" />
+      <entry key="S5" value="1.7623677489934497" />
+      <entry key="S10" value="2.7715898062166433" />
+      <entry key="S30" value="5.256623783653152" />
+      <entry key="S60" value="7.071326800400803" />
+      <entry key="M2" value="8.656772019249775" />
+      <entry key="M5" value="10.56758118015043" />
+      <entry key="M10" value="14.457327069492509" />
+      <entry key="M15" value="18.588617415916165" />
+      <entry key="M30" value="26.920290929297096" />
+      <entry key="H1" value="33.93324509998959" />
+      <entry key="H2" value="38.51169951580097" />
+      <entry key="H4" value="41.131426441720976" />
+      <entry key="D1" value="43.50363331582727" />
+      <entry key="W1" value="43.92862951141369" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9592641193252757" />
+      <entry key="MS500" value="0.9933432459409697" />
+      <entry key="S2" value="1.20269658476757" />
+      <entry key="S5" value="1.7611562243802648" />
+      <entry key="S10" value="2.7706559173071246" />
+      <entry key="S30" value="5.25602199012392" />
+      <entry key="S60" value="7.070915275666712" />
+      <entry key="M2" value="8.656516773316948" />
+      <entry key="M5" value="10.567452486859093" />
+      <entry key="M10" value="14.457228377371809" />
+      <entry key="M15" value="18.588526075773945" />
+      <entry key="M30" value="26.920219049348407" />
+      <entry key="H1" value="33.933198023902065" />
+      <entry key="H2" value="38.51167232713159" />
+      <entry key="H4" value="41.13141180084576" />
+      <entry key="D1" value="43.503630717545484" />
+      <entry key="W1" value="43.92862913618071" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NlXqbcdhhkeYmAITj7lDq9w3Mz" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.LILIANG - AI Terminal.executor": "Run",
+    "Python.main.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "E:/LILIANGV/LILIANG - AI Terminal/ai_term",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="E:\LILIANGV\LILIANG - AI Terminal\ai_term" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="LILIANG - AI Terminal" type="PythonConfigurationType" factoryName="Python">
+      <module name="LILIANG - AI Terminal" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~\PycharmProjects\PyCharmHome\.venv" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="false" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-a73a50669f77-05d4fc6e3bdb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.9005.85" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="b8ffc866-54c8-41a5-9970-6ce7b6cc51b7" name="更改" comment="" />
+      <created>1797822819509</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797822819509</updated>
+      <workItem from="1797822820649" duration="1155000" />
+      <workItem from="1798159826448" duration="7996000" />
+    </task>
+    <task id="LOCAL-00001" summary="UPDATE-20261225">
+      <option name="closed" value="true" />
+      <created>1798167434422</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1798167434422</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="UPDATE-20261225" />
+    <MESSAGE value="UPDATE-20261225 初始化LILIANG-AI_Terminal项目" />
+    <option name="LAST_COMMIT_MESSAGE" value="UPDATE-20261225 初始化LILIANG-AI_Terminal项目" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/LILIANG___AI_Terminal$main.coverage" NAME="main 覆盖结果" MODIFIED="1797823227004" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/LILIANG___AI_Terminal$LILIANG___AI_Terminal.coverage" NAME="LILIANG - AI Terminal 覆盖结果" MODIFIED="1798160520198" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>
