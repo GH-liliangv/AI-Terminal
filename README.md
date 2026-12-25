@@ -34,9 +34,11 @@ Workbench 模式的能力来自阿里云官方通道：交互式登录不在本�
 
 ### 1. 配置 LLM
 
+**源码运行（Windows）：**
+
 ```bash
-cd ai-terminal
-cp config.example.json config.json
+cd "E:\你的项目目录"
+Copy-Item config.example.json config.json
 ```
 
 编辑 `config.json`，填入 DeepSeek API Key（[platform.deepseek.com](https://platform.deepseek.com)）：
@@ -62,9 +64,12 @@ export DEEPSEEK_API_KEY=sk-你的真实Key   # PowerShell: $env:DEEPSEEK_API_KEY
 在 [Releases](https://github.com/GH-liliangv/AI-Terminal/releases) 下载最新的
 `AI-Terminal-Windows-x64.zip`，解压后：
 
-1. 将 `config.example.json` 重命名为 `config.json`
-2. 编辑 `config.json`，填写 DeepSeek API Key
-3. 双击 `AI-Terminal.exe`，或在终端运行：
+1. 双击 `Start-AI-Terminal.bat`（推荐）
+2. 首次运行会自动创建 `config.json` 并打开记事本
+3. 在 `llm.api_key` 中填写 DeepSeek API Key
+4. 保存后重新运行 `Start-AI-Terminal.bat`
+
+也可以直接运行：
 
 ```powershell
 .\AI-Terminal.exe "查看当前磁盘使用情况"

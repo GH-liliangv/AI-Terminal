@@ -4,7 +4,9 @@ import locale
 import os
 import platform
 import shlex
+import shutil
 import subprocess
+from pathlib import Path
 from dataclasses import dataclass, asdict
 
 from .safety import sanitize
@@ -40,6 +42,8 @@ class LocalExecutor:
         stripped = command.strip()
         if stripped.lower().startswith("cd ") or stripped.lower() == "cd":
             return self._change_dir(stripped)
+        if IS_WINDOWS and (stripped.lower().startswith("cp ") or stripped.lower().startswith("copy ")):
+            return self._copy_file(stripped)
 
         try:
             proc = subprocess.run(
@@ -57,6 +61,32 @@ class LocalExecutor:
             return ExecResult(command, "", f"命令超时（>{self.timeout}s）", -1, "local", True)
         except Exception as e:
             return ExecResult(command, "", str(e), -1, "local")
+
+    def _copy_file(self, command: str) -> ExecResult:
+        """Provide a small cp/copy compatibility layer for Windows users."""
+        try:
+            parts = shlex.split(command, posix=False)
+        except ValueError:
+            parts = command.split()
+        if len(parts) < 3:
+            return ExecResult(command, "", "用法: cp <源文件> <目标文件>", 1, "local")
+
+        source = Path(parts[1]).expanduser()
+        destination = Path(parts[2]).expanduser()
+        if not source.is_absolute():
+            source = Path(self.cwd) / source
+        if not destination.is_absolute():
+            destination = Path(self.cwd) / destination
+
+        try:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if source.is_dir():
+                shutil.copytree(source, destination, dirs_exist_ok=True)
+            else:
+                shutil.copy2(source, destination)
+            return ExecResult(command, f"已复制: {source} -> {destination}", "", 0, "local")
+        except Exception as e:
+            return ExecResult(command, "", f"复制失败: {e}", 1, "local")
 
     def _change_dir(self, command: str) -> ExecResult:
         """处理 cd 命令，使目录切换在会话内持久生效。"""

@@ -40,7 +40,17 @@ jobs:
         run: |
           Copy-Item config.example.json dist\config.example.json
           Copy-Item README.md dist\README.txt
-          Compress-Archive -Path dist\AI-Terminal.exe,dist\config.example.json,dist\README.txt `
+          @'
+1. 双击 Start-AI-Terminal.bat（推荐）
+2. 首次运行会自动创建 config.json，并打开记事本
+3. 在 llm.api_key 中填写你的 DeepSeek API Key
+4. 保存后重新运行 Start-AI-Terminal.bat
+
+也可以直接运行：AI-Terminal.exe "查看当前磁盘使用情况"
+保护好 config.json，不要上传或分享它。
+'@ | Set-Content -Encoding UTF8 dist\START-HERE.txt
+          Copy-Item Start-AI-Terminal.bat dist\Start-AI-Terminal.bat
+          Compress-Archive -Path dist\AI-Terminal.exe,dist\config.example.json,dist\START-HERE.txt,dist\Start-AI-Terminal.bat,dist\README.txt `
             -DestinationPath dist\AI-Terminal-Windows-x64.zip -Force
 
       - name: Upload workflow artifact

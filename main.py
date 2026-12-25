@@ -19,6 +19,7 @@ import json
 import os
 import shlex
 import sys
+import subprocess
 from pathlib import Path
 
 # 确保包可导入
@@ -227,7 +228,15 @@ def interactive(args, config, agent, as_json: bool) -> int:
     print(BANNER)
     if not config.is_configured():
         print("[提示] 未配置 DeepSeek API Key，自然语言功能不可用。")
-        print("       命令直执模式仍可用。编辑 config.json 或设置 DEEPSEEK_API_KEY。\n")
+        print("       命令直执模式仍可用。")
+        print(f"       配置文件：{config.path.resolve()}")
+        if os.name == "nt":
+            print("       PowerShell 配置命令：Copy-Item config.example.json config.json")
+            print("       然后运行：notepad.exe config.json")
+        else:
+            print("       配置命令：cp config.example.json config.json")
+            print("       然后编辑 config.json")
+        print("       也可设置环境变量 DEEPSEEK_API_KEY。\n")
     current_mode = args.mode
     as_json = as_json
     print(f"模式: {current_mode} | 输入 /help 查看命令，/exit 退出\n")
@@ -301,6 +310,24 @@ def main() -> int:
     as_json = args.json_mode or args.output == "json"
 
     config = Config(args.config)
+    direct_subcommands = {"help", "version", "exec", "list", "upload", "download", "session", "explain"}
+    needs_first_run_setup = not args.input or args.input[0].lower() not in direct_subcommands
+    created_config = config.ensure_user_config() if needs_first_run_setup else False
+    if created_config:
+        print("\n" + "=" * 72)
+        print("首次运行：已自动创建 config.json")
+        print("=" * 72)
+        print("请在打开的记事本中填写 llm.api_key，然后保存并关闭记事本。")
+        print(f"配置文件位置：{config.path.resolve()}")
+        if os.name == "nt":
+            try:
+                subprocess.Popen(["notepad.exe", str(config.path.resolve())])
+            except OSError:
+                pass
+        print("完成后重新启动 AI-Terminal.exe。")
+        print("=" * 72 + "\n")
+        return 0
+
     agent = Agent(config, mode=args.mode, auto_yes=args.yes, json_mode=as_json)
 
     if args.input and args.input[0].lower() in SUBCOMMANDS:
