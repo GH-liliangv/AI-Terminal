@@ -29,7 +29,7 @@ from ai_term.config import Config
 from ai_term.agent import Agent
 from ai_term.safety import sanitize
 
-VERSION = "1.1.0"
+VERSION = "1.1.2"
 
 BANNER = r"""
   ___  _    ___   ___ _____ ___  _   _  ___  ___
